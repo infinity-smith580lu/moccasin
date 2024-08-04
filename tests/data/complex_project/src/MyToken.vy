@@ -1,7 +1,7 @@
-from snekmate.auth import ownable as ow
+from lib.pcaversaccio.snekmate.src.snekmate.auth import ownable as ow
 initializes: ow
 
-from snekmate.tokens import erc20
+from lib.pcaversaccio.snekmate.src.snekmate.tokens import erc20
 initializes: erc20[ownable := ow]
 
 exports: erc20.__interface__
