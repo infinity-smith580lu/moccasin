@@ -180,6 +180,8 @@ lib/
 .password.unsafe
 .password
 .password*
+.deployments*
+.deployments.db
 """
 
 COUNTER_VYPER_CONTRACT_SRC = """# SPDX-License-Identifier: MIT
@@ -244,10 +246,16 @@ _For documentation, please run `mox --help` or visit [the Moccasin documentation
 MOCCASIN_DEFAULT_CONFIG = """[project]
 src = "src"
 out = "out"
-script = "script"
-lib = "lib"
-installer = "uv"
 dot_env = ".env"
+
+[networks.pyevm]
+is_zksync = false
+
+[networks.anvil]
+url = "http://127.0.0.1:8545"
+prompt_live = false
+save_to_db = false
+chain_id = 31337
 
 [networks.sepolia]
 url = "https://ethereum-sepolia-rpc.publicnode.com"
